@@ -127,6 +127,21 @@ img{max-width:100%;display:block}
 .give[aria-expanded="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .give[aria-expanded="true"] .arr{transform:rotate(90deg)}
 
+/* ONLINE ONLY — Sunday, Dec 27, 2026. The card under the intro line takes itself down at midnight after (see the script right under it). */
+.notice{
+  margin-top:24px;padding:16px 18px;border-radius:22px;text-align:left;
+  background:#12161a;color:#f6f7f5;display:flex;align-items:center;gap:14px;
+}
+.notice-dot{width:10px;height:10px;border-radius:50%;background:#ff5a3c;flex:none;animation:noticePulse 2s ease-out infinite}
+@keyframes noticePulse{0%{box-shadow:0 0 0 0 rgba(255,90,60,.6)}70%,100%{box-shadow:0 0 0 9px rgba(255,90,60,0)}}
+.notice-txt{flex:1;font-size:14.5px;line-height:1.45;color:#b9c0c5}
+.notice-txt b{display:block;color:#f6f7f5;font-size:16px;font-weight:700}
+.notice-go{flex:none;display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;background:#ff5a3c;color:#fff;font-size:14px;font-weight:700;transition:background .18s ease,color .18s ease}
+.notice-go:hover{background:#f6f7f5;color:#12161a}
+@media (max-width:420px){.notice{flex-wrap:wrap}.notice-go{width:100%;justify-content:center}}
+@media (prefers-color-scheme:dark){.notice{background:#20262d}}
+@media (prefers-reduced-motion:reduce){.notice-dot{animation:none}}
+
 /* the three ways to give, revealed under the Give button */
 .give-opts{display:grid;grid-template-rows:1fr;transition:grid-template-rows .32s cubic-bezier(.2,.8,.3,1);margin-top:calc(-1 * var(--bgap))}
 .give-opts-in{min-height:0;overflow:hidden}
@@ -272,6 +287,14 @@ footer{margin-top:auto;padding-top:clamp(44px,10vw,64px)}
   <div class="main">
   <div class="act">
     <p class="hero-sub">Give, watch, and find your next step at Movement Church.</p>
+
+    <!-- ONLINE ONLY — Sunday, Dec 27, 2026. Takes itself down at midnight after the service. Delete these lines to remove it sooner. -->
+    <div class="notice" id="notice" role="region" aria-label="Service update">
+      <span class="notice-dot" aria-hidden="true"></span>
+      <p class="notice-txt"><b>Church is online only <span id="notice-when">this Sunday</span>, Dec 27.</b>Join us at 9 or 11 AM on YouTube. We&rsquo;re back in the building Sunday, Jan 3.</p>
+      <a class="notice-go" href="https://www.youtube.com/@MovementChurchCanada/streams">Watch <span aria-hidden="true">&#8599;</span></a>
+    </div>
+    <script>(function(){var n=Date.now(),d=Date.parse('2026-12-27T00:00:00-05:00'),o=Date.parse('2026-12-28T00:00:00-05:00'),f=/[?&]notice=on\b/.test(location.search);if(!f&&n>=o){var x=document.getElementById('notice');if(x)x.remove();return}if(n>=d&&n<o)document.getElementById('notice-when').textContent='today'})();</script>
 
     <!-- GIVE — the main action. Swap the href if you use a different giving link. -->
     <div class="btns">
